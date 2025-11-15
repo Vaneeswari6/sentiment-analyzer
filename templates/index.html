@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FeelAura — Sentiment Checker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- Animated blobs background -->
+  <div class="animated-bg"></div>
+
+  <!-- Optional particles (can remove if not needed) -->
+  <div id="particles-js"></div>
+
+  <div class="page-bg">
+    <header class="topbar">
+      <div class="logo">
+        <div class="logo-mark">✧</div>
+        <div class="logo-text">FeelAura</div>
+      </div>
+      <div class="tag">Find the vibe • Fast • Pretty</div>
+    </header>
+
+    <main class="card-wrap">
+      <div class="card">
+        <h1 class="title">How are you feeling?</h1>
+
+        <form method="POST" class="form">
+          <textarea name="text" rows="4" placeholder="Type a sentence or review..." required>{{ text }}</textarea>
+          <div class="controls">
+            <button class="btn" type="submit">Analyze</button>
+            <button class="btn ghost" type="reset" onclick="document.querySelector('textarea').value='';">Clear</button>
+          </div>
+        </form>
+
+        {% if sentiment %}
+        <div class="result-wrap {{ sentiment|lower }}">
+          <div class="result-emoji">{{ emoji }}</div>
+          <div class="result-text">
+            <div class="res-sentiment">{{ sentiment }}</div>
+            <div class="res-polarity">Polarity: {{ polarity }}</div>
+          </div>
+        </div>
+        {% else %}
+        <p class="hint">Tip: Try "I love this" or "This is the worst."</p>
+        {% endif %}
+      </div>
+
+      <aside class="notes">
+        <h3>About</h3>
+        <p>FeelAura uses TextBlob's sentiment polarity. Lightweight demo — great for class projects.</p>
+        <ul>
+          <li>Fast & interpretable</li>
+          <li>Works offline after corpora download</li>
+          <li>Limitations: sarcasm, context</li>
+        </ul>
+      </aside>
+    </main>
+
+    <footer class="foot">Made with ♥ by Vani — FeelAura</footer>
+  </div>
+
+  <!-- Optional Particles JS -->
+  <script src="{{ url_for('static', filename='js/particles.min.js') }}"></script>
+  <script>
+    particlesJS("particles-js", {
+      "particles": {
+        "number": { "value": 60, "density": { "enable": true, "value_area": 800 } },
+        "color": { "value": ["#ff9ff3","#feca57","#48dbfb","#1dd1a1"] },
+        "shape": { "type": "circle" },
+        "opacity": { "value": 0.6, "random": true },
+        "size": { "value": 4, "random": true },
+        "move": { "enable": true, "speed": 1.5, "direction": "none", "random": true, "straight": false }
+      },
+      "interactivity": {
+        "events": { "onhover": { "enable": true, "mode": "repulse" } }
+      }
+    });
+  </script>
+</body>
+</html>
